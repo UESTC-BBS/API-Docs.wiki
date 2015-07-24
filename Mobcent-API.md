@@ -149,34 +149,6 @@ body.json.content 格式：
       ...
     ]
 
-### forum/announcement
-站点公告。
-
-* id
-
-### forum/atuserlist
-获取可以@的好友。（相当于河畔编辑器里单击@朋友后弹出的列表。）
-
-* page
-* pageSize
-
-### forum/classification
-TODO: ？？？
-
-* sortid
-
-### forum/photogallery
-获取包含图片的帖子。
-
-* page
-* pageSize
-
-### forum/ratelistview
-评分记录查询。**返回的 HTML。**
-
-* tid
-* pid
-
 ### forum/search
 搜索（参数和 Discuz! search.php 一致）。
 
@@ -209,6 +181,12 @@ JSON 格式：
 * module 'forum', 'album', 'pm'
 * albumId
 
+### forum/vote
+投票。
+
+* tid
+* options 投票选项，逗号隔开。
+
 ### forum/support
 对回复进行支持/反对操作。
 
@@ -216,6 +194,34 @@ JSON 格式：
 * pid
 * type 'topic'（默认）== 'thread', 'post'
 * action 'support'（默认）, 'against'
+
+### forum/announcement
+站点公告。
+
+* id
+
+### forum/atuserlist
+获取可以@的好友。（相当于河畔编辑器里单击@朋友后弹出的列表。）
+
+* page
+* pageSize
+
+### forum/classification
+TODO: ？？？
+
+* sortid
+
+### forum/photogallery
+获取包含图片的帖子。
+
+* page
+* pageSize
+
+### forum/ratelistview
+评分记录查询。**返回的 HTML。**
+
+* tid
+* pid
 
 ### forum/topicactivity
 活动帖参加、取消。
@@ -253,12 +259,6 @@ JSON 格式：
 
 * tid
 * pid
-
-### forum/vote
-投票。
-
-* tid
-* options 投票选项，逗号隔开。
 
 ## message
 ### message/heart
