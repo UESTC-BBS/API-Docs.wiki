@@ -273,6 +273,7 @@ JSON 格式：
 
 ### message/pmlist
 短消息列表。
+TODO: 貌似有点问题，只获取得到最新短消息。
 
 * pmlist JSON 字符串。
 
@@ -293,6 +294,32 @@ JSON 格式：
       }
     }
 
-### TODO
-pmadmin
-pmsessionlist
+### message/pmadmin
+短消息管理（发送、删除）。
+
+* json
+
+JSON 格式：
+
+    {
+      "action": "send", // 'send'（默认）, 'delplid'（删除和某人的所有会话）, 'delpmid'
+      "toUid": 12345, // send
+      "msg": {
+        "type": "text", // 'text', 'image', 'audio'
+        "content": "消息内容（经过 URL 编码）/图片 URL/音频 URL"
+      }, // send
+      "plid": 123, // delplid（并非 uid）
+      "pmid": 123  // delpmid
+    }
+
+### message/pmsessionlist
+获取短消息会话列表。
+
+* json *必选。*
+
+JSON 格式：
+
+    {
+      "page": 1, // 可选，默认为 1。
+      "pageSize": 10 // 可选，默认为 10。
+    }
