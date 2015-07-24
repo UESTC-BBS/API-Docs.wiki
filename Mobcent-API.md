@@ -55,22 +55,21 @@ mobcent/app/components/web/AppUtils.php 那一段待确认，估计跟我们调�
 不要用这个，注册出来是成电新人。
 考虑手工抓取 http://bbs.uestc.edu.cn/member.php?mod=register ，然后模拟表单提交；或者用 WebView 显示注册网页；或者自己写一个服务器端 API。 
 
+### user/location
+设置用户位置（与周边用户/帖子功能配合使用）。
+
+* longitude 经度
+* latitude 纬度
+* location 地址
+
 ### TODO
 albumlist
 getsetting
-location
 photolist
-platforminfo
-qqinfo
-qqlogin
 report
 savealbum
 saveavatar
-saveplatforminfo
-saveqqinfo
 setting
-sign
-switch
 topiclist
 updateuserinfo
 uploadavatar
@@ -81,6 +80,15 @@ userfavorite
 userinfo
 userinfoadminview
 userlist
+
+### 其他 user API
+* qqinfo
+* qqlogin
+* platforminfo
+* saveplatforminfo
+* saveqqinfo
+* sign
+* switch
 
 ## forum
 ### forum/forumlist
@@ -323,3 +331,14 @@ JSON 格式：
       "page": 1, // 可选，默认为 1。
       "pageSize": 10 // 可选，默认为 10。
     }
+
+## square
+### square/surrounding
+获取周边用户/帖子。
+
+* longitude 经度。
+* latitude 纬度。
+* poi 'user'（默认）或 'topic'。
+* page
+* pageSize
+* radius 半径，单位为米（默认为 100000）。
