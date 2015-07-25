@@ -220,6 +220,60 @@ userlist
 * page
 * pageSize
 
+**返回值**
+
+* page
+* has_next
+* total_num
+* list _数组_。回复列表，*不包含楼主*。
+    * reply_id 内部使用？
+    * reply_content 回复内容（结构参考发帖时的 content 字段）。
+    * reply_type
+    * reply_name 用户名
+    * reply_posts_id 回复 pid。
+    * position 楼层编号。
+    * posts_date 回复时间。
+    * icon 头像 URL。
+    * level
+    * userTitle 用户组
+    * location
+    * mobileSign
+    * reply_status
+    * status
+    * role_num
+    * title
+    * is_quote
+    * quote_pid
+    * quote_content
+    * quote_user_name
+    * managePanel
+    * extraPanel 参见 topic 字段。
+* topic 字段与 forum/topiclist 返回值中 list 项目类似
+    * 两者均包含 topic_id, title, type, user_id, user_nick_name, replies, hits, essence, vote, hot, top, status, gender 这些字段，topic 字段不包含 board_id, board_name, last_reply_date, subject, pic_path, ratio, userAvatar, recommendAdd, isHasRecommendAdd, imageList, sourceWebUrl，此外还包含下列字段：
+    * sortId
+    * is_favor
+    * create_date 发帖时间
+    * icon 头像？
+    * level
+    * userTitle 用户组
+    * content 主题帖内容（结构参考发帖时的 content 字段）。
+    * poll_info
+    * activityInfo
+    * location
+    * managePanel
+    * extraPanel _数组_。
+        * action 相当于 HTML <form> action 属性？
+        * title 操作（例如“评分”）。
+        * type 如果是评分则为 'rate'。
+        * extParams
+            * beforeAction 执行前请求的 URL？
+    * mobileSign
+    * reply_status
+    * flag
+    * reply_posts_id 楼主（1 楼） pid。
+    * rateList
+        * padding
+
 ### forum/topicadmin
 发帖/回复。
 
