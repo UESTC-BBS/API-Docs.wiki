@@ -211,6 +211,7 @@ userlist
     * description
     * icon
 
+
 ### forum/postlist
 获取帖子的回复列表。
 
@@ -225,7 +226,7 @@ userlist
 * page
 * has_next
 * total_num
-* list _数组_。回复列表，*不包含楼主*。
+* list _数组_。回复列表，_不包含楼主_。
     * reply_id 内部使用？
     * reply_content 回复内容（结构参考发帖时的 content 字段）。
     * reply_type
@@ -262,7 +263,7 @@ userlist
     * location
     * managePanel
     * extraPanel _数组_。
-        * action 相当于 HTML <form> action 属性？
+        * action 相当于 HTML &lt;form&gt; action 属性？
         * title 操作（例如“评分”）。
         * type 如果是评分则为 'rate'。
         * extParams
@@ -277,7 +278,7 @@ userlist
             * field1
             * field2
             * field3
-        * body _数组_。相当于 <tbody> 每一行。
+        * body _数组_。相当于 &lt;tbody&gt; 每一行。
             * field1
             * field2
             * field3
@@ -286,6 +287,7 @@ userlist
             * field2
             * field3
         * showAllUrl 显示所有评分记录的 URL（forum/ratelistview）。
+
 
 ### forum/topicadmin
 发帖/回复。
