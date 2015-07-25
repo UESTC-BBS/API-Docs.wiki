@@ -105,11 +105,9 @@ userlist
 * pageSize
 * sortby 'publish' == 'new', 'essence' == 'marrow', 'top', 'photo', 'all'（默认）
 * filterType 'sortid', 'typeid'
-* filterId
+* filterId 分类 ID，只返回指定分类的主题。
 * isImageList
 * topOrder 0, 1（本版置顶）, 2（分类置顶）, 3（全局置顶）
-
-TODO: sortid 待确认。
 
 ### forum/postlist
 获取帖子的回复列表。
@@ -215,9 +213,9 @@ JSON 格式：
 * pageSize
 
 ### forum/classification
-TODO: ？？？
+获取分类信息（目前河畔未使用）。
 
-* sortid
+* sortid 分类信息 ID。
 
 ### forum/photogallery
 获取包含图片的帖子。
