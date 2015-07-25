@@ -58,6 +58,8 @@ mobcent/app/components/web/AppUtils.php 那一段待确认，估计跟我们调�
         },
         ...
       },
+      "list": { // 部分 list 请求返回该字段，例如 forum/forumlist。
+      },
       ...
     }
 
@@ -126,6 +128,26 @@ userlist
 
 * fid 可选。获取指定版块的子版块。
 * type TODO: 待确认，但是我们可能用不到。
+
+**返回值**
+
+* list _数组_。
+    * board_category_name 版块名称。
+    * board_category_id 相当于河畔上的 gid。
+    * board_category_type
+    * board_list _数组_，包含分栏下的版块。
+        * board_child 是否有子版块。
+        * board_content 是否为空版块（不能发帖，只有子版块，例如学院在线）。
+        * board_id 相当于河畔上的 fid。
+        * board_img
+        * board_name 版块名称。
+        * description
+        * forumRedirect
+        * last_posts_date 最后发表时间。
+        * posts_total_num 总发帖量。
+        * td_posts_num 今日发帖量。
+        * topic_total_num 主题总数。
+
 
 ### forum/topiclist
 获取某一版块的主题列表。
