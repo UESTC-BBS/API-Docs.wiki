@@ -50,6 +50,7 @@ mobcent/app/components/web/AppUtils.php 那一段待确认，估计跟我们调�
         "errCode": "00000000", // 错误码。
         "errInfo": "调用成功,没有任何错误", // 错误信息。
         "version": "2.4.0.2", // API 版本。
+        "alert": 0,
         ...
       },
       "body": {
@@ -159,7 +160,56 @@ userlist
 * filterType 'sortid', 'typeid'
 * filterId 分类 ID，只返回指定分类的主题。
 * isImageList
-* topOrder 0, 1（本版置顶）, 2（分类置顶）, 3（全局置顶）
+* topOrder 0（不返回置顶帖，默认）, 1（返回本版置顶帖）, 2（返回分类置顶帖）, 3（返回全局置顶帖）。置顶帖包含在 topTopicList 字段中。
+
+**返回值**
+
+* list _数组_。
+    * topic_id
+    * type
+    * title （包含分类信息）
+    * subject （仅包含标题）
+    * imageList
+    * sourceWebUrl
+    * user_id
+    * user_nick_name
+    * userAvatar
+    * gender
+    * last_reply_date
+    * vote
+    * hot
+    * hits
+    * replies
+    * essence
+    * top
+    * status
+    * pic_path
+    * ratio
+    * recommendAdd
+    * isHasRecommendAdd
+    * board_id
+    * board_name
+* topTopicList _数组_，包含置顶帖。
+    * id
+    * title
+* page
+* hasNext
+* total_num
+* newTopicPanel _数组_。
+    * type （nomal、vote……）
+    * action （空）
+    * title （发表帖子、发起投票）
+* classificationTop_list _数组_。
+* classificationType_list _数组_。
+    * classificationType_id
+    * classificationType_name
+* isOnlyTopicType
+* anno_list _数组_。
+* forumInfo
+    * id
+    * title
+    * description
+    * icon
 
 ### forum/postlist
 获取帖子的回复列表。
