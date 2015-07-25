@@ -1,5 +1,5 @@
 ## API 请求 URL
-http://bbs.uestc.edu.cn/mobcent/app/web/index.php?r=命令 （命令为 xxx/yyy 格式，见下面）
+http://bbs.uestc.edu.cn/mobcent/app/web/index.php?r=命令 （命令为 xxx/yyy 格式，例如用户登录为 user/login）
 
 应该使用 POST 方法，但是实际上 GET 方法通常也可以。上传附件时使用 POST 方法，其他参数也放在 URL 中。返回结果通常为 JSON，有比较固定的格式，应该比较容易读懂。部分 API（特别是以 view 结尾的那几个）返回 HTML。
 
@@ -39,6 +39,28 @@ mobcent/app/components/web/AppUtils.php 那一段待确认，估计跟我们调�
 ### forumKey
 用于 mobcent 统计，区分不同论坛，很久以前抓包时值为 _CBQJazn9Wws8Ivhr6U_。
 
+## 返回结果
+
+如果返回 JSON，通常格式如下：
+
+    {
+      "errcode": "", // 通常成功时为空，错误则为错误码。
+      "rs": 1, // 通常 1 表示成功，0 表示失败。
+      "head": {
+        "errCode": "00000000", // 错误码。
+        "errInfo": "调用成功,没有任何错误", // 错误信息。
+        "version": "2.4.0.2", // API 版本。
+        ...
+      },
+      "body": {
+        "externInfo": {
+          "padding": ""
+        },
+        ...
+      },
+      ...
+    }
+
 ## user
 
 ### user/login
@@ -50,6 +72,14 @@ mobcent/app/components/web/AppUtils.php 那一段待确认，估计跟我们调�
 * mobile （用于手机验证登录，我们用不到，下同）
 * code
 * isValidation
+
+**返回值**
+
+* secret
+* token
+* avatar 头像 URL。
+* uid
+* userName
 
 ### user/register
 不要用这个，注册出来是成电新人。
