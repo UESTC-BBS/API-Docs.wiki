@@ -272,7 +272,20 @@ userlist
     * flag
     * reply_posts_id 楼主（1 楼） pid。
     * rateList
-        * padding
+        * padding rateList 为空时包含该字段。
+        * head 表头字段名
+            * field1
+            * field2
+            * field3
+        * body _数组_。相当于 <tbody> 每一行。
+            * field1
+            * field2
+            * field3
+        * total 总计。
+            * field1
+            * field2
+            * field3
+        * showAllUrl 显示所有评分记录的 URL（forum/ratelistview）。
 
 ### forum/topicadmin
 发帖/回复。
