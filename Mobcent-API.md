@@ -459,7 +459,6 @@ JSON 格式：
 
 ### message/pmlist
 短消息列表。
-TODO: 貌似有点问题，只获取得到最新短消息。
 
 * pmlist JSON 字符串。
 
@@ -471,9 +470,9 @@ JSON 格式：
           "onlyFromUid": 0, // 只返回收到的消息（不包括自己发出去的消息）。
         },
         "pmInfos": {
-          "startTime": , // 开始时间（以毫秒为单位）。startTime 和 stopTime 均为 0 表示获取最新（未读）消息。
-          "stopTime": , // 结束时间（以毫秒为单位）。
-          "cacheCount": ,
+          "startTime": , // 开始时间（以毫秒为单位）。startTime 和 stopTime 均为 0 表示获取最新（未读）消息，如果要获取历史消息指定一个较早的时间。
+          "stopTime": , // 结束时间（以毫秒为单位），为零表示获取晚于 startTime 的所有消息。
+          "cacheCount": 1,
           "fromUid": 123, // UID，必须指定。
           "pmLimit": 10, // 最多返回几条结果，默认为 15。
         }
