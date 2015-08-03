@@ -261,6 +261,17 @@ userlist
     * userTitle 用户组
     * content 主题帖内容（结构参考发帖时的 content 字段）。
     * poll_info
+        * deadline
+        * is_visible
+        * voters
+        * type
+        * poll_status
+        * poll_id 数组。
+        * poll_item_list _数组_。
+            * name
+            * poll_item_id
+            * total_num
+            * percent
     * activityInfo
     * location
     * managePanel
