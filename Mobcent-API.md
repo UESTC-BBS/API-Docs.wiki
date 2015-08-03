@@ -384,6 +384,13 @@ JSON 格式：
 * tid
 * options 投票选项，逗号隔开。
 
+**返回值**
+
+* vote_rs _数组_。
+    * name
+    * pollItemId
+    * totalNum
+
 ### forum/support
 对回复进行支持/反对操作。
 
