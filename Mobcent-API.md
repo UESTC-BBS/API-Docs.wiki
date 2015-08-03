@@ -178,7 +178,7 @@ userlist
     * userAvatar
     * gender
     * last_reply_date
-    * vote
+    * vote 是否为投票帖。
     * hot
     * hits
     * replies
