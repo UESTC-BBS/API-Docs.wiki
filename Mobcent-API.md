@@ -1,9 +1,9 @@
 ## API 请求 URL
 http://bbs.uestc.edu.cn/mobcent/app/web/index.php?r=命令 （命令为 xxx/yyy 格式，例如用户登录为 user/login）
 
-应该使用 POST 方法，但是实际上 GET 方法通常也可以。上传附件时使用 POST 方法，为了方便其他参数通常放在 URL 中。返回结果通常为 JSON，有比较固定的格式，应该比较容易读懂。部分 API（特别是以 view 结尾的那几个）返回 HTML。
+应该使用 POST 方法，但是实际上 GET 方法通常也可以，参数既可以放在 URL 中也可以放在请求正文中（包括 `r` 参数）。上传附件时只能使用 POST 方法。返回结果通常为 JSON，有比较固定的格式，应该比较容易读懂。部分 API（特别是以 view 结尾的那几个）返回 HTML。
 
-注意设置 Content-Type，普通 POST 请求一般为 `application/x-www-form-urlencoded;charset=UTF-8`，上传附件的请求必须使用 `multipart/form-data;boundary=xxxx`。
+注意设置 Content-Type，普通 POST 请求一般为 `application/x-www-form-urlencoded;charset=UTF-8`，上传附件的请求必须使用 `multipart/form-data;boundary=xxxx`（但是也可用于普通 POST 请求）。
 
 ## 公用参数
 
@@ -348,7 +348,7 @@ body.json.content 格式：
 * searchid
 
 ### forum/sendattachment
-发送附件（参数放在 URL 中）。建议使用 sendattachmentex。
+发送附件。不知道怎么用，请使用 sendattachmentex。
 
 * attachment JSON 字符串。
 
