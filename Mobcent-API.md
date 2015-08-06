@@ -21,7 +21,7 @@ PHP time() 对应的 Java 版本：https://stackoverflow.com/questions/732034/ge
 Java MD5：https://stackoverflow.com/a/415971/1841048
 
 ### sdkVersion
-API 版本，大部分情况下有没有这个参数以及参数值是什么都没有影响。
+API 版本，目前为 _2.4.0.2_，大部分情况下有没有这个参数以及参数值是什么都没有影响。
 grep sdkVersion 出来，只有这几个区别：
 
 mobcent/app/components/web/ImageUtils.php
@@ -39,7 +39,7 @@ mobcent/app/components/web/ImageUtils.php
 mobcent/app/components/web/AppUtils.php 那一段待确认，估计跟我们调用 API 没什么关系。
 
 ### forumKey
-用于 mobcent 统计，区分不同论坛，很久以前抓包时值为 _CBQJazn9Wws8Ivhr6U_。
+用于 mobcent 统计，区分不同论坛，清水河畔该参数的值为 _CBQJazn9Wws8Ivhr6U_。
 
 ## 返回结果
 
