@@ -41,6 +41,10 @@ mobcent/app/components/web/AppUtils.php 那一段待确认，估计跟我们调�
 ### forumKey
 用于 mobcent 统计，区分不同论坛，清水河畔该参数的值为 _CBQJazn9Wws8Ivhr6U_。
 
+### platType
+
+Android 客户端为 1，iOS 客户端为 5。
+
 ## 返回结果
 
 如果返回 JSON，通常格式如下：
