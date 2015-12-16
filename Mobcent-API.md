@@ -7,20 +7,21 @@ http://bbs.uestc.edu.cn/mobcent/app/web/index.php?r=命令 （命令为 xxx/yyy 
 
 ## 公用参数
 
-### accessToken 和 accessSecret
+### accessToken 和 accessSecret (必填)
 用户登录后的认证参数。
 
-### apphash
+### apphash (必填)
     public static function getAppHashValue($special='') {
         $authkey = 'appbyme_key'; // 目前是定死的, 以后应该改成由用户设置
         $hash = substr(md5(substr(time(), 0, 5).$authkey.$special), 8, 8);
         return $hash;
     }
 
-PHP time() 对应的 Java 版本：https://stackoverflow.com/questions/732034/getting-unixtime-in-java
+PHP time() 对应的 Java 版本：https://stackoverflow.com/questions/732034/getting-unixtime-in-java  
+对应的Javascript版本：http://phpjs.org/functions/time/  
 Java MD5：https://stackoverflow.com/a/415971/1841048
 
-### sdkVersion
+### sdkVersion (可选)
 API 版本，目前为 _2.4.0.2_，大部分情况下有没有这个参数以及参数值是什么都没有影响。
 grep sdkVersion 出来，只有这几个区别：
 
@@ -38,10 +39,10 @@ mobcent/app/components/web/ImageUtils.php
 
 mobcent/app/components/web/AppUtils.php 那一段待确认，估计跟我们调用 API 没什么关系。
 
-### forumKey
+### forumKey （可选）
 用于 mobcent 统计，区分不同论坛，清水河畔该参数的值为 _CBQJazn9Wws8Ivhr6U_。
 
-### platType
+### platType （可选，默认为1）
 
 Android 客户端为 1，iOS 客户端为 5。
 
@@ -342,6 +343,19 @@ body.json.content 格式：
       },
       ...
     ]
+
+javascript示例：
+```javascript
+fetch(url, {
+  method: 'POST',
+  headers: {
+    Accept: 'application/json',
+    'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8'
+  },
+  body: `act=reply&json=${JSON.stringify(payload)}`
+})
+```
+payload为上面的JSON格式，其中`content`字段（数组）需要再次序列化。
 
 ### forum/search
 搜索（参数和 Discuz! search.php 一致）。
