@@ -11,10 +11,23 @@ http://bbs.uestc.edu.cn/mobcent/app/web/index.php?r=命令 （命令为 xxx/yyy 
 用户登录后的认证参数。
 
 ### apphash (必填)
+php版本
+
     public static function getAppHashValue($special='') {
         $authkey = 'appbyme_key'; // 目前是定死的, 以后应该改成由用户设置
         $hash = substr(md5(substr(time(), 0, 5).$authkey.$special), 8, 8);
         return $hash;
+    }
+
+java版本
+
+    public static String getAppHashValue() throws NoSuchAlgorithmException {
+        String timeString = String.valueOf(System.currentTimeMillis());
+        String authkey = "appbyme_key";
+        String authString = timeString.substring(0, 5) + authkey;
+        MessageDigest md = MessageDigest.getInstance("MD5");
+        byte[] hashkey = md.digest(authString.getBytes());
+        return new BigInteger(1, hashkey).toString(16).substring(8, 16);//16进制转换字符串
     }
 
 PHP time() 对应的 Java 版本：https://stackoverflow.com/questions/732034/getting-unixtime-in-java  
