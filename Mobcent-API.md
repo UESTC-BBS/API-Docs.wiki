@@ -351,7 +351,7 @@ body.json.content 格式：
 
     [
       {
-        "type": 0, // 0：文本（解析链接）；1：图片；3：音频
+        "type": 0, // 0：文本（解析链接）；1：图片；3：音频;4:链接;5：附件
         "infor": "发帖内容|图片 URL|音频 URL"
       },
       ...
@@ -440,6 +440,16 @@ JSON 格式：
 
 * page
 * pageSize
+
+返回数据
+
+* page
+* total_num
+* has_next
+* list
+    * uid
+    * name
+    * role_num
 
 ### forum/classification
 获取分类信息（目前河畔未使用）。
