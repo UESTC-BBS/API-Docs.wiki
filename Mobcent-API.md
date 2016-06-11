@@ -578,3 +578,13 @@ JSON 格式：
 * page
 * pageSize
 * radius 半径，单位为米（默认为 100000）。
+
+## user
+### user/updateuserinfo
+修改用户信息(头像，密码，性别，签名)
+
+* avatar
+* sign
+* gender
+* oldPassword
+* newPassword
