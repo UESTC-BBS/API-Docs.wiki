@@ -50,6 +50,18 @@ mobcent/app/components/web/ImageUtils.php
         );
     }
 
+mobcent/app/controllers/message/HeartAction.php
+
+如果你想获得系统消息的心跳提醒，需要在 querystring 中指定 `sdkVersion` 版本。
+
+    if($_GET['sdkVersion']>='2.4.2'){
+      // 获得系统消息
+      $res['body']['systemInfo'] = $this->_getSystemInfo($uid);
+    }else{
+      // 获取好友通知
+      $res['body']['friendInfo'] = $this->_getNotifyInfo($uid, 'friend');	
+    }
+
 mobcent/app/components/web/AppUtils.php 那一段待确认，估计跟我们调用 API 没什么关系。
 
 ### forumKey （可选）
