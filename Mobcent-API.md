@@ -355,6 +355,13 @@ JSON 格式：
           "aid": "1,2,3", // 附件 ID，逗号隔开。
           "content": "又是一个 JSON 字符串，格式见下面。",
           "location": "TODO: 格式待确认"
+          "poll": {
+          "expiration": 3, 记票天数
+          "options": ["11", "22"],
+          "maxChoices": 2,//最多选择几项
+          "visibleAfterVote", true, //投票后结果可见
+          "showVoters": true,  //公开投票参与人
+           },
         }
       }
     }
