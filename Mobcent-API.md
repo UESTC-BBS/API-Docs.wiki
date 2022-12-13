@@ -252,6 +252,7 @@ userlist
 * order 0 或 1（回帖倒序排列）
 * page
 * pageSize
+* bbcode 默认为 0，如果为 1，返回的数据中增加带格式的 HTML（主题的 `html-content` 字段，回复的 `html_reply_content` 字段，注意减号与下划线的区别）。
 
 **返回值**
 
@@ -261,6 +262,7 @@ userlist
 * list _数组_。回复列表，_不包含楼主_。
     * reply_id 内部使用？
     * reply_content 回复内容（结构参考发帖时的 content 字段）。
+    * html_reply_content 当 `bbcode` 参数为 1 时返回带格式的 HTML 内容。
     * reply_type
     * reply_name 用户名
     * reply_posts_id 回复 pid。
@@ -275,10 +277,13 @@ userlist
     * status
     * role_num
     * title
-    * is_quote
-    * quote_pid
-    * quote_content
-    * quote_user_name
+    * is_quote 是否为引用回复
+    * quote_content_bare 单纯的引用内容
+    * quote_content 兼容以前的 quote_content 格式（"xxx 发表于 yyyy\n引用内容"）
+    * quote_user_name 引用楼层的作者用户名
+    * quote_pid 引用楼层的 pid
+    * quote_tid 引用楼层对应的帖子 tid
+    * quote_time 引用楼层的发表时间
     * managePanel
     * extraPanel 参见 topic 字段。
 * topic 字段与 forum/topiclist 返回值中 list 项目类似
@@ -290,6 +295,7 @@ userlist
     * level
     * userTitle 用户组
     * content 主题帖内容（结构参考发帖时的 content 字段）。
+    * html-content 当 `bbcode` 参数为 1 时返回带格式的 HTML 内容。
     * poll_info
         * deadline
         * is_visible
