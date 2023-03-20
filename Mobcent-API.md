@@ -127,11 +127,17 @@ Android 客户端为 1，iOS 客户端为 5。
 * latitude 纬度
 * location 地址
 
+### user/report
+举报
+
+* idType 举报类型（'thread' 帖子，'post' 回复，……）
+* id 帖子 tid / 回复 pid
+* message 举报原因
+
 ### TODO
 albumlist
 getsetting
 photolist
-report
 savealbum
 saveavatar
 setting
