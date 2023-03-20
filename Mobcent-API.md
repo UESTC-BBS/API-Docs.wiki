@@ -260,11 +260,11 @@ userlist
 * has_next
 * total_num
 * list _数组_。回复列表，_不包含楼主_。
-    * reply_id 内部使用？
     * reply_content 回复内容（结构参考发帖时的 content 字段）。
     * html_reply_content 当 `bbcode` 参数为 1 时返回带格式的 HTML 内容。
     * reply_type
     * reply_name 用户名
+    * reply_id 用户 UID
     * reply_posts_id 回复 pid。
     * position 楼层编号。
     * posts_date 回复时间。
