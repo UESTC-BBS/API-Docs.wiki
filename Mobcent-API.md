@@ -13,22 +13,35 @@ http://bbs.uestc.edu.cn/mobcent/app/web/index.php?r=命令 （命令为 xxx/yyy 
 ### apphash (必填)
 php版本
 
-    public static function getAppHashValue($special='') {
-        $authkey = 'appbyme_key'; // 目前是定死的, 以后应该改成由用户设置
-        $hash = substr(md5(substr(time(), 0, 5).$authkey.$special), 8, 8);
-        return $hash;
-    }
+```php
+public static function getAppHashValue($special='') {
+    $authkey = 'appbyme_key'; // 目前是定死的, 以后应该改成由用户设置
+    $hash = substr(md5(substr(time(), 0, 5).$authkey.$special), 8, 8);
+    return $hash;
+}
+```
 
 java版本
 
-    public static String getAppHashValue() throws NoSuchAlgorithmException {
-        String timeString = String.valueOf(System.currentTimeMillis());
-        String authkey = "appbyme_key";
-        String authString = timeString.substring(0, 5) + authkey;
-        MessageDigest md = MessageDigest.getInstance("MD5");
-        byte[] hashkey = md.digest(authString.getBytes());
-        return new BigInteger(1, hashkey).toString(16).substring(8, 16);//16进制转换字符串
-    }
+```java
+public static String getAppHashValue() throws NoSuchAlgorithmException {
+    String timeString = String.valueOf(System.currentTimeMillis());
+    String authkey = "appbyme_key";
+    String authString = timeString.substring(0, 5) + authkey;
+    MessageDigest md = MessageDigest.getInstance("MD5");
+    byte[] hashkey = md.digest(authString.getBytes());
+    return new BigInteger(1, hashkey).toString(16).substring(8, 16);//16进制转换字符串
+}
+```
+
+Python 版本
+
+```python
+def getAppHashValue() -> str:
+    authString = f'{time.time()}'[:5] + 'appbyme_key'
+    apphash = hashlib.md5(authString.encode('utf-8')).hexdigest()
+    return apphash[8:16]
+```
 
 PHP time() 对应的 Java 版本：https://stackoverflow.com/questions/732034/getting-unixtime-in-java  
 对应的Javascript版本：http://phpjs.org/functions/time/  
